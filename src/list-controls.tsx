@@ -129,7 +129,7 @@ function SearchBoxInner({ placeholder }: SearchBoxProps) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="w-full rounded-lg border border-ak-border-hover bg-ak-surface py-2 pl-9 pr-3 text-sm text-ak-heading placeholder:text-ak-label focus:border-ak-accent focus:ring-1 focus:ring-ak-accent focus:outline-none"
+        className="w-full rounded-lg border border-ak-border-input bg-ak-surface py-2 pl-9 pr-3 text-sm text-ak-heading placeholder:text-ak-label focus:border-ak-accent focus:ring-1 focus:ring-ak-accent focus:outline-none"
       />
     </form>
   );

@@ -4,7 +4,7 @@ import { cn } from "./cn.js";
 const variants = {
     primary: "bg-ak-accent text-ak-on-accent hover:bg-ak-accent-hover focus-visible:ring-ak-accent",
     secondary: "border border-ak-border bg-ak-surface-muted text-ak-label hover:border-ak-border-hover hover:bg-ak-surface-hover focus-visible:ring-ak-accent",
-    danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus-visible:ring-red-600",
+    danger: "bg-ak-danger text-white hover:bg-ak-danger/90 focus-visible:ring-ak-danger-text",
 };
 /** The kit's one button size: compact, for dialogs and inline retries. */
 export function Button({ variant = "primary", loading, type = "button", disabled, className, children, ...props }) {

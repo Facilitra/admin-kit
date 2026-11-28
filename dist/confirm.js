@@ -32,7 +32,7 @@ export function ConfirmProvider({ children }) {
     }
     return (_jsxs(ConfirmContext, { value: confirm, children: [children, request && _jsx(ConfirmDialog, { request: request, onSettle: settle })] }));
 }
-const inputClass = "mt-1.5 w-full rounded-lg border border-ak-border-hover bg-ak-surface px-3 py-2 text-sm text-ak-heading placeholder:text-ak-muted focus:border-ak-accent focus:outline-none focus:ring-1 focus:ring-ak-accent";
+const inputClass = "mt-1.5 w-full rounded-lg border border-ak-border-input bg-ak-surface px-3 py-2 text-sm text-ak-heading placeholder:text-ak-muted focus:border-ak-accent focus:outline-none focus:ring-1 focus:ring-ak-accent";
 function ConfirmDialog({ request, onSettle, }) {
     const titleId = useId();
     const descriptionId = useId();

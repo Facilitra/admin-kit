@@ -26,7 +26,7 @@ export function ErrorState({
   return (
     <div role="alert">
       <Card className="flex flex-col items-center px-6 py-12 text-center">
-        <TriangleAlert size={22} aria-hidden className="text-red-600 dark:text-red-400" />
+        <TriangleAlert size={22} aria-hidden className="text-ak-danger-text" />
         <p className="mt-3 text-sm font-semibold text-ak-heading">{title}</p>
         <p className="mt-1 max-w-sm text-sm text-ak-label text-pretty">{hint}</p>
         <Button

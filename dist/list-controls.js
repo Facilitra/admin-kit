@@ -37,7 +37,7 @@ function SearchBoxInner({ placeholder }) {
     return (_jsxs("form", { role: "search", onSubmit: (e) => {
             e.preventDefault();
             startTransition(() => router.push(listHref(pathname, searchParams, { q: query })));
-        }, className: "relative w-full max-w-sm", children: [_jsx(Search, { size: 16, "aria-hidden": true, className: cn("absolute left-3 top-1/2 -translate-y-1/2 text-ak-label", isPending && "animate-pulse text-ak-accent-text") }), _jsx("input", { type: "search", value: query, onChange: (e) => setQuery(e.target.value), placeholder: placeholder, "aria-label": placeholder, className: "w-full rounded-lg border border-ak-border-hover bg-ak-surface py-2 pl-9 pr-3 text-sm text-ak-heading placeholder:text-ak-label focus:border-ak-accent focus:ring-1 focus:ring-ak-accent focus:outline-none" })] }));
+        }, className: "relative w-full max-w-sm", children: [_jsx(Search, { size: 16, "aria-hidden": true, className: cn("absolute left-3 top-1/2 -translate-y-1/2 text-ak-label", isPending && "animate-pulse text-ak-accent-text") }), _jsx("input", { type: "search", value: query, onChange: (e) => setQuery(e.target.value), placeholder: placeholder, "aria-label": placeholder, className: "w-full rounded-lg border border-ak-border-input bg-ak-surface py-2 pl-9 pr-3 text-sm text-ak-heading placeholder:text-ak-label focus:border-ak-accent focus:ring-1 focus:ring-ak-accent focus:outline-none" })] }));
 }
 export function FilterTabs(props) {
     return (_jsx(Suspense, { fallback: _jsx("div", { className: cn("mb-4 h-8", props.className) }), children: _jsx(FilterTabsInner, { ...props }) }));

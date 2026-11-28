@@ -7,6 +7,56 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Tags: `vX.Y.Z` are immutable releases. While the major is 0, a minor release may
 change the API or the colour contract, so apps pin an exact tag.
 
+## [0.2.0] - 2026-11-28
+
+Adopting 0.1.0 in a second app showed three places where the kit still imposed
+its own look or missed an accessibility floor. Each is now part of the contract,
+so each app decides.
+
+**Required on upgrade: three new colour tokens and two new theme variables.** The
+kit now uses them, and an unmapped `ak-*` utility generates no CSS: an app that
+bumps the tag and adds nothing gets field borders with no colour, a danger button
+with no fill (white text on white) and a page title at the browser's default
+weight. See "Upgrading from 0.1" in the README for the exact lines.
+
+### Added
+- `ak-border-input`: the edge of a form field, at least 3:1 on `ak-surface` and
+  `ak-page` (WCAG 1.4.11). Used by the confirm dialog's inputs and the search
+  box. Before, they used `ak-border-hover`, about 1.6:1 in a light theme.
+- `ak-danger`: the destructive fill, with white text at least 4.5:1 on it and on
+  it at 90% over `ak-surface` and `ak-page` (the hover). Borders and tints use it
+  with opacity (`border-ak-danger/30`) instead of more tokens.
+- `ak-danger-text`: destructive text and icons, at least 4.5:1 on `ak-page` and
+  `ak-surface`.
+- `--font-weight-ak-title` and `--tracking-ak-title`: the app's page title style,
+  read through the `font-ak-title` and `tracking-ak-title` utilities (Tailwind 4
+  generates them from the `--font-weight-*` and `--tracking-*` namespaces).
+- `contract.test.ts`: fails when the kit uses an `ak-*` utility `theme.css` does
+  not list, when a palette red appears outside `tone.ts`, or when a form field
+  does not use `ak-border-input`.
+
+### Changed
+- The colour contract is 19 tokens (was 16), plus the two title variables.
+- The danger button (confirm dialog, `BulkActionBar`) is `bg-ak-danger` with
+  `text-white`, `hover:bg-ak-danger/90` and a focus ring in `ak-danger-text`.
+  Before: `bg-red-600`, `hover:bg-red-700`, `active:bg-red-800`, `ring-red-600`.
+  The hover now lightens a little instead of darkening, and there is no separate
+  pressed shade.
+- `Section` and `SettingsList` with `tone="danger"`: the title is
+  `ak-danger-text`, the border `ak-danger` at 30% and the dividers at 20%
+  (were Tailwind `red-*` with `dark:` variants). The `ErrorState` icon is
+  `ak-danger-text`.
+- `PageHeader`'s title follows the app: `font-ak-title tracking-ak-title` (was
+  `font-extrabold tracking-[-0.02em]`, Ignitae's style). No other kit heading
+  copied that style, so none changed.
+- README: the repo is public, so installs need no credentials.
+
+### Unchanged
+- Status tones (`StatusBadge`, `Stats`, `toneFill`, `toneText`) keep Tailwind's
+  palette: they are statuses, not destructive actions, so a `danger` pill is the
+  same red in every app.
+- Every export, prop and class that was not listed above.
+
 ## [0.1.0] - 2026-11-28
 
 First release, lifted from the admin kit inside the Ignitae app.
@@ -40,4 +90,5 @@ First release, lifted from the admin kit inside the Ignitae app.
 - The nav badge fills with `ak-accent` (was brand-600).
 - The internal `Button` has no gradient or brand shadow and a single size.
 
+[0.2.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.1.0

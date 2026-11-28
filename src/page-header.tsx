@@ -23,7 +23,7 @@ export function PageHeader({
       {back && <BackLink href={back.href}>{back.label}</BackLink>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-ak-heading text-balance">
+          <h1 className="text-2xl font-ak-title tracking-ak-title text-ak-heading text-balance">
             {title}
           </h1>
           {description && <p className="mt-1 text-sm text-ak-label">{description}</p>}

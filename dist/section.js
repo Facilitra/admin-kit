@@ -7,12 +7,12 @@ import { cn } from "./ui/cn.js";
  */
 export function Section({ title, description, tone = "default", className, children, }) {
     const id = useId();
-    return (_jsxs("section", { "aria-labelledby": id, className: cn("mt-10 first:mt-0", className), children: [_jsx("h2", { id: id, className: cn("text-base font-bold", tone === "danger" ? "text-red-700 dark:text-red-400" : "text-ak-heading"), children: title }), description && _jsx("p", { className: "mt-0.5 text-sm text-ak-label text-pretty", children: description }), _jsx("div", { className: "mt-3", children: children })] }));
+    return (_jsxs("section", { "aria-labelledby": id, className: cn("mt-10 first:mt-0", className), children: [_jsx("h2", { id: id, className: cn("text-base font-bold", tone === "danger" ? "text-ak-danger-text" : "text-ak-heading"), children: title }), description && _jsx("p", { className: "mt-0.5 text-sm text-ak-label text-pretty", children: description }), _jsx("div", { className: "mt-3", children: children })] }));
 }
 /** A bordered list of `Setting` rows. */
 export function SettingsList({ tone = "default", children, }) {
     return (_jsx("div", { className: cn("divide-y rounded-xl border bg-ak-surface", tone === "danger"
-            ? "divide-red-200 border-red-300 dark:divide-red-900/60 dark:border-red-900"
+            ? "divide-ak-danger/20 border-ak-danger/30"
             : "divide-ak-border-hover border-ak-border-hover"), children: children }));
 }
 /**

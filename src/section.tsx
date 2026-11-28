@@ -29,7 +29,7 @@ export function Section({
         id={id}
         className={cn(
           "text-base font-bold",
-          tone === "danger" ? "text-red-700 dark:text-red-400" : "text-ak-heading",
+          tone === "danger" ? "text-ak-danger-text" : "text-ak-heading",
         )}
       >
         {title}
@@ -53,7 +53,7 @@ export function SettingsList({
       className={cn(
         "divide-y rounded-xl border bg-ak-surface",
         tone === "danger"
-          ? "divide-red-200 border-red-300 dark:divide-red-900/60 dark:border-red-900"
+          ? "divide-ak-danger/20 border-ak-danger/30"
           : "divide-ak-border-hover border-ak-border-hover",
       )}
     >

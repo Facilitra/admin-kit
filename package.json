@@ -1,6 +1,6 @@
 {
   "name": "@facilitra/admin-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared admin UI kit for Facilitra's Next.js apps: page header, tables, list controls, confirm dialogs, bulk actions, sidebar. Each app keeps its own colours through ak-* tokens.",
   "type": "module",
   "license": "MIT",

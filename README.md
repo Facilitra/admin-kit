@@ -9,7 +9,8 @@ behaves the same in every app.
 
 Each app keeps its **own colours**. The kit never names a palette: it styles
 itself with `ak-*` colour tokens (`bg-ak-surface`, `text-ak-heading`,
-`outline-ak-accent`) that the app maps onto its own, once, in its globals.
+`outline-ak-accent`) that the app maps onto its own, once, in its globals. The
+page title's weight and letter-spacing are the app's too.
 
 Requires Next.js 16, React 19, Tailwind CSS 4 and `lucide-react` 1 in the host
 app. Ships compiled ESM in `dist/` (committed: installs from a git tag run no
@@ -18,15 +19,14 @@ build).
 ## Install
 
 ```json
-"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.1.0"
+"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.2.0"
 ```
 
 ```bash
 pnpm install
 ```
 
-The repo is **private**, so the machine running the install (laptop, GitHub
-runner, Docker build) needs git credentials that can read `Facilitra/admin-kit`.
+The repo is public, so installs need no git credentials.
 
 Peer dependencies: `react` ^19, `react-dom` ^19, `next` ^16, `lucide-react` ^1.
 
@@ -36,7 +36,8 @@ Three things, once per app.
 
 ### 1. Define the colour tokens
 
-In `globals.css`, give each token of the [contract](#colour-contract) a value.
+In `globals.css`, give each token of the [contract](#colour-contract) a value,
+and the two title variables.
 Use `@theme inline` and point each token at the app's existing variable: the
 utility then reads that variable at run time and follows the app's dark switch.
 The kit uses no `dark:` on these tokens, so dark mode is whatever your tokens do.
@@ -57,6 +58,7 @@ Ignitae, whose tokens are `page`, `surface`, `heading`, ... switching under
   --color-ak-faint: var(--color-faint);
   --color-ak-border: var(--color-border);
   --color-ak-border-hover: var(--color-border-hover);
+  --color-ak-border-input: var(--color-border-input);
   --color-ak-accent: var(--color-brand-500);
   --color-ak-accent-hover: var(--color-brand-600);
   /* The text colour at 8% over whatever is behind: pale in light, deep in dark,
@@ -64,6 +66,27 @@ Ignitae, whose tokens are `page`, `surface`, `heading`, ... switching under
   --color-ak-accent-text: var(--color-brand);
   --color-ak-accent-subtle: color-mix(in srgb, var(--color-brand) 8%, transparent);
   --color-ak-on-accent: #fff;
+  --color-ak-danger: var(--color-danger);
+  --color-ak-danger-text: var(--color-danger-text);
+  /* Ignitae's titles are extra bold and slightly tight. */
+  --font-weight-ak-title: 800;
+  --tracking-ak-title: -0.02em;
+}
+```
+
+Ignitae had no field-edge or danger colours of its own, so it adds them next to
+the others, light in `@theme` and the dark values under `.dark`:
+
+```css
+@theme {
+  --color-border-input: #7b8aa0;
+  --color-danger: #c81e1e;
+  --color-danger-text: #c81e1e;
+}
+
+.dark {
+  --color-border-input: #6b7280;
+  --color-danger-text: #f87171;
 }
 ```
 
@@ -72,8 +95,10 @@ token is used for and the contrast the values must keep.
 
 The status tones (`StatusBadge`, `Stats`) are not part of the contract: they use
 Tailwind's default `green`, `amber`, `red`, `blue`, `purple` and `gray` with
-`dark:` variants. The app needs the default palette and Tailwind 4's class-based
-dark variant:
+`dark:` variants. They are statuses, not destructive actions: a `danger` pill is
+the palette's red in every app, while the danger button, the danger section and
+the error icon follow `ak-danger`. The app needs the default palette and
+Tailwind 4's class-based dark variant:
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
@@ -181,14 +206,25 @@ utility family (`bg-ak-<name>`, `text-ak-<name>`, `border-ak-<name>`, ...).
 | `ak-body` | Paragraphs, inactive nav links, dialog text. |
 | `ak-label` | Secondary text: column headers, descriptions, ghost controls. |
 | `ak-muted` | Stat icons and hints, placeholder text in the confirm dialog inputs. |
-| `ak-faint` | The quietest text. No 0.1.0 component uses it: map it so pages can, and so adding one later needs no app change. |
+| `ak-faint` | The quietest text. No component uses it: map it so pages can, and so adding one later needs no app change. |
 | `ak-border` | Hairlines: table row dividers, dialog border, secondary button border. |
-| `ak-border-hover` | The visible border: cards, inputs, stat tiles, the sidebar edge, settings lists. |
+| `ak-border-hover` | The visible border: cards, stat tiles, the sidebar edge, settings lists. |
+| `ak-border-input` | The edge of a form field: the confirm dialog's inputs, the search box. Darker than `ak-border-hover`: a field boundary needs 3:1. |
 | `ak-accent` | Fills and rings: primary button, focus outline and focus ring, checkboxes, the nav badge. |
 | `ak-accent-hover` | Primary button on hover. |
 | `ak-accent-subtle` | Tinted background: active nav item, active filter tab, the `brand` status pill. |
 | `ak-accent-text` | Accent-coloured text and icons: active nav item, active sort arrow, search spinner, the `brand` tone. |
 | `ak-on-accent` | Text on an accent fill: primary button label, nav badge count. |
+| `ak-danger` | Destructive fill: the danger button (confirm dialog, bulk bar), always with white text. Borders and tints are this colour with opacity (`border-ak-danger/30`), and the hover is `bg-ak-danger/90`: there is no token for them. |
+| `ak-danger-text` | Destructive text and icons: the danger section's title, the error icon, the danger button's focus ring. |
+
+Two more theme variables set the page title (`PageHeader`). They are not colours,
+so they are not `ak-*` colour utilities: `font-ak-title` and `tracking-ak-title`.
+
+| Variable | Used for | Ignitae |
+|---|---|---|
+| `--font-weight-ak-title` | Weight of the `PageHeader` title: `700` or `800`. | `800` |
+| `--tracking-ak-title` | Letter-spacing of the `PageHeader` title: `normal` or `-0.02em`. | `-0.02em` |
 
 Contrast the values must keep, in light and in dark:
 
@@ -198,9 +234,54 @@ Contrast the values must keep, in light and in dark:
   `ak-surface`, where the kit puts it.
 - `ak-on-accent`: 4.5:1 on `ak-accent` and `ak-accent-hover`.
 - `ak-accent`: 3:1 on `ak-page` and `ak-surface` (focus ring, checkbox).
+- `ak-border-input`: 3:1 on `ak-surface` and `ak-page` (WCAG 1.4.11, the edge of
+  a form field).
+- `ak-danger`: white 4.5:1 on `ak-danger`, and on `ak-danger` at 90% laid over
+  `ak-surface` and `ak-page` (the button's hover state).
+- `ak-danger-text`: 4.5:1 on `ak-page` and `ak-surface`.
 
-The Ignitae mapping above passes all of these (lowest: `ak-accent-text` on
-`ak-accent-subtle` over `ak-page`, 4.54:1 light).
+The Ignitae mapping above passes all of these. Lowest against 4.5:1: `ak-accent-text`
+on `ak-accent-subtle` over `ak-page`, 4.54:1 light. Lowest against 3:1:
+`ak-border-input` on `ak-page`, 3.39:1 light. The danger button's white label is
+5.74:1, and 5.05:1 on hover over the light surface.
+
+## Upgrading from 0.1
+
+0.2.0 puts three more things under the app's control, and the kit now uses them:
+the edge of a form field, the danger colours and the page title's weight. They are
+required. An `ak-*` utility the app does not define generates no CSS, so an app
+that bumps the tag and adds nothing renders the confirm dialog's and the search
+box's inputs with no border, the danger button with no fill (white on white), and
+the page title at the browser's default weight. Each app:
+
+1. Pin `#v0.2.0`.
+2. Add these five lines to the `@theme inline` block that maps the contract, with
+   the app's own values:
+
+   ```css
+   --color-ak-border-input: <field edge: 3:1 on ak-surface and ak-page>;
+   --color-ak-danger: <destructive fill: white text 4.5:1, also at 90% over surface and page>;
+   --color-ak-danger-text: <destructive text and icons: 4.5:1 on ak-surface and ak-page>;
+   --font-weight-ak-title: <700 or 800>;
+   --tracking-ak-title: <normal or -0.02em>;
+   ```
+
+   For **Ignitae**, the five lines and the three variables behind them are in the
+   [Setup](#1-define-the-colour-tokens) example: `--color-border-input`,
+   `--color-danger` and `--color-danger-text` in `@theme`, with
+   `--color-border-input` and `--color-danger-text` redefined under `.dark`; title
+   `800` and `-0.02em`.
+3. If a test counts or checks the tokens (the old count is 16, the new one is 19),
+   update it and add the three new contrast rules from the list above. A test that
+   reads `theme.css` for the token list fails until the new tokens are mapped,
+   which is the point. Also assert that `--font-weight-ak-title` and
+   `--tracking-ak-title` are defined: they are not colours, so a colour-token check
+   does not see them.
+
+Nothing else changes: no export, prop or class name is added or removed. What does
+change on screen: the danger button's hover is 90% of its fill (it was the next
+darker red), and it has no separate pressed shade; the danger section's border and
+dividers are `ak-danger` at 30% and 20%; field borders are darker.
 
 ## Releasing
 
@@ -212,6 +293,6 @@ The Ignitae mapping above passes all of these (lowest: `ak-accent-text` on
 3. Check that the client files in `dist/` still start with `"use client";`.
 4. Commit with `dist/`, tag `vX.Y.Z`, push the commit and the tag.
 
-While the major is 0, apps pin an exact tag (`#v0.1.0`): a minor release may
+While the major is 0, apps pin an exact tag (`#v0.2.0`): a minor release may
 change the API or the contract. From 1.0 there will be a moving `vN` alias, as
 in `@facilitra/next-cache-handler`.

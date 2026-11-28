@@ -26,7 +26,7 @@ interface BulkActionBarProps {
 
 const variantStyles: Record<NonNullable<BulkAction["variant"]>, string> = {
   default: "border border-ak-border-hover bg-ak-surface text-ak-heading hover:bg-ak-surface-muted",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  danger: "bg-ak-danger text-white hover:bg-ak-danger/90",
 };
 
 /**

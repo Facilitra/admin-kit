@@ -5,7 +5,7 @@ import { BottomStackItem } from "./ui/bottom-stack.js";
 import { cn } from "./ui/cn.js";
 const variantStyles = {
     default: "border border-ak-border-hover bg-ak-surface text-ak-heading hover:bg-ak-surface-muted",
-    danger: "bg-red-600 text-white hover:bg-red-700",
+    danger: "bg-ak-danger text-white hover:bg-ak-danger/90",
 };
 /**
  * Floats over the bottom of the viewport, so it never pushes the table down

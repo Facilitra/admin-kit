@@ -1,0 +1,62 @@
+/*
+ * @facilitra/admin-kit colour contract.
+ *
+ * The kit never names an app's palette. Every colour that should follow the
+ * app is an `ak-*` utility (`bg-ak-surface`, `text-ak-heading`,
+ * `outline-ak-accent`) backed by a Tailwind 4 theme variable
+ * (`--color-ak-surface`, ...). The app defines all of them, once, in its own
+ * globals.css. Light and dark come from the app's own token switch (a `.dark`
+ * class that redefines the variables the tokens point at), so the kit uses no
+ * `dark:` on these tokens.
+ *
+ * This file defines nothing: it is the reference and the template. Copy the
+ * block below into the app's globals.css and give each token the app's own
+ * colour. Use `@theme inline`, so the utilities read the app's variable at run
+ * time and follow its dark switch (`--color-ak-heading: var(--color-heading)`).
+ *
+ * Also add, with the path relative to globals.css:
+ *   @source "../../node_modules/@facilitra/admin-kit/dist";
+ *
+ * Not part of the contract: status tones (success, warning, danger, info,
+ * special, neutral). They use Tailwind's default palette (green, amber, red,
+ * blue, purple, gray) with `dark:` variants, so the app needs the default
+ * palette and:
+ *   @custom-variant dark (&:where(.dark, .dark *));
+ *
+ * Contrast the app must keep, in light and in dark:
+ *   ak-heading, ak-body, ak-label, ak-muted, ak-faint, ak-accent-text
+ *       at least 4.5:1 on ak-page, ak-surface and ak-surface-muted.
+ *   ak-accent-text
+ *       also at least 4.5:1 on ak-accent-subtle laid over ak-page and
+ *       ak-surface, where the kit puts it (never over ak-surface-muted).
+ *   ak-on-accent
+ *       at least 4.5:1 on ak-accent and on ak-accent-hover.
+ *   ak-accent
+ *       at least 3:1 on ak-surface and ak-page (focus ring, checkbox).
+ *
+ * @theme inline {
+ *   Backgrounds
+ *   --color-ak-page:          <colour>;   page background behind everything
+ *   --color-ak-surface:       <colour>;   cards, tables, dialogs, sidebar, inputs
+ *   --color-ak-surface-muted: <colour>;   table header row, secondary button, hover on nav and filter tabs
+ *   --color-ak-surface-hover: <colour>;   secondary button on hover
+ *
+ *   Text
+ *   --color-ak-heading:       <colour>;   titles, names, numbers, emphasis
+ *   --color-ak-body:          <colour>;   paragraphs, inactive nav links, dialog text
+ *   --color-ak-label:         <colour>;   secondary text, column headers, descriptions, ghost controls
+ *   --color-ak-muted:         <colour>;   stat icons and hints, placeholder in the confirm dialog inputs
+ *   --color-ak-faint:         <colour>;   the quietest text (no 0.1.0 component uses it; kept for pages)
+ *
+ *   Lines
+ *   --color-ak-border:        <colour>;   hairlines: row dividers, dialog border, secondary button border
+ *   --color-ak-border-hover:  <colour>;   the visible border: cards, inputs, stat tiles, sidebar edge
+ *
+ *   Accent
+ *   --color-ak-accent:        <colour>;   fills and rings: primary button, focus outline and ring, checkbox, nav badge
+ *   --color-ak-accent-hover:  <colour>;   primary button on hover
+ *   --color-ak-accent-subtle: <colour>;   tinted background: active nav item, active filter tab, brand pill
+ *   --color-ak-accent-text:   <colour>;   accent-coloured text and icons: active nav, sort arrow, brand tone
+ *   --color-ak-on-accent:     <colour>;   text on an accent fill: primary button label, nav badge count
+ * }
+ */

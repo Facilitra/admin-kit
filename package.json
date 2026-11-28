@@ -1,0 +1,72 @@
+{
+  "name": "@facilitra/admin-kit",
+  "version": "0.1.0",
+  "description": "Shared admin UI kit for Facilitra's Next.js apps: page header, tables, list controls, confirm dialogs, bulk actions, sidebar. Each app keeps its own colours through ak-* tokens.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Facilitra/admin-kit.git"
+  },
+  "exports": {
+    "./actions": { "types": "./dist/actions.d.ts", "import": "./dist/actions.js" },
+    "./back-link": { "types": "./dist/back-link.d.ts", "import": "./dist/back-link.js" },
+    "./bulk-action-bar": {
+      "types": "./dist/bulk-action-bar.d.ts",
+      "import": "./dist/bulk-action-bar.js"
+    },
+    "./confirm": { "types": "./dist/confirm.d.ts", "import": "./dist/confirm.js" },
+    "./error-state": { "types": "./dist/error-state.d.ts", "import": "./dist/error-state.js" },
+    "./format": { "types": "./dist/format.d.ts", "import": "./dist/format.js" },
+    "./list-controls": {
+      "types": "./dist/list-controls.d.ts",
+      "import": "./dist/list-controls.js"
+    },
+    "./list-url": { "types": "./dist/list-url.d.ts", "import": "./dist/list-url.js" },
+    "./page-header": { "types": "./dist/page-header.d.ts", "import": "./dist/page-header.js" },
+    "./provider": { "types": "./dist/provider.d.ts", "import": "./dist/provider.js" },
+    "./section": { "types": "./dist/section.d.ts", "import": "./dist/section.js" },
+    "./sidebar": { "types": "./dist/sidebar.d.ts", "import": "./dist/sidebar.js" },
+    "./stats": { "types": "./dist/stats.d.ts", "import": "./dist/stats.js" },
+    "./status-badge": { "types": "./dist/status-badge.d.ts", "import": "./dist/status-badge.js" },
+    "./table": { "types": "./dist/table.d.ts", "import": "./dist/table.js" },
+    "./tone": { "types": "./dist/tone.d.ts", "import": "./dist/tone.js" },
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "theme.css"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "peerDependencies": {
+    "lucide-react": "^1",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.0.1",
+    "lucide-react": "^1.79.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

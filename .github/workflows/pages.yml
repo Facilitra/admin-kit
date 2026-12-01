@@ -12,9 +12,11 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time; a newer push waits instead of cancelling a deploy
+# that is already publishing.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -30,8 +32,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm site:typecheck
+      # site:build rebuilds dist/ from src/ first, so the typecheck that follows
+      # sees the kit the site actually ships with.
       - run: pnpm site:build
+      - run: pnpm site:typecheck
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/out

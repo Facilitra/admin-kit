@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCheck, CircleDollarSign, CircleX, Clock, Package, Trash2 } from "lucide-react";
+import { CheckCheck, CircleDollarSign, CircleX, Clock, Receipt, Trash2 } from "lucide-react";
 import { useBulkAction } from "@facilitra/admin-kit/actions";
 import { BulkActionBar } from "@facilitra/admin-kit/bulk-action-bar";
 import { useConfirm } from "@facilitra/admin-kit/confirm";
@@ -33,13 +33,17 @@ const TONES: Record<OrderStatus, Tone> = {
 
 // The empty selection. Never mutated: every update builds a new Set.
 const NONE = new Set<string>();
-const byId = new Map(ORDERS.map((o) => [o.id, o]));
-const run = (id: string) => fakeAction(byId.get(id)!);
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** A whole admin list page. Its state is the URL, the way a server page would read searchParams. */
 export function OrdersDemo() {
   const searchParams = useSearchParams();
-  const { rows, total, page, totalPages, counts } = queryOrders(Object.fromEntries(searchParams));
+  // The demo's rows. Its actions really change them, until the page reloads.
+  const [orders, setOrders] = useState(ORDERS);
+  const { rows, total, page, totalPages, counts, sums } = queryOrders(
+    Object.fromEntries(searchParams),
+    orders,
+  );
 
   // A selection belongs to the list it was made in: a new search, filter, sort
   // or page starts empty, so a bulk action never reaches rows nobody can see.
@@ -75,30 +79,49 @@ export function OrdersDemo() {
     });
   }
 
+  async function markPaid(id: string) {
+    const result = await fakeAction(orders.find((o) => o.id === id)!);
+    if (result.success) {
+      setOrders((list) => list.map((o) => (o.id === id ? { ...o, status: "paid" as const } : o)));
+    }
+    return result;
+  }
+
+  async function remove(id: string) {
+    await wait(400);
+    setOrders((list) => list.filter((o) => o.id !== id));
+    return { success: true };
+  }
+
   async function deleteSelected() {
     const n = selectedIds.size;
     const ok = await confirm({
       title: `Delete ${n} order${n === 1 ? "" : "s"}?`,
-      description: "A real page would remove them for good. This demo deletes nothing.",
+      description: "They leave this demo's list until you reload the page.",
       confirmLabel: n === 1 ? "Delete order" : "Delete orders",
       tone: "danger",
     });
-    if (ok) bulk.run(run, "deleted");
+    if (ok) bulk.run(remove, "deleted");
   }
 
   return (
     <>
       <PageHeader
         title="Orders"
-        description={`${formatNumber(total)} orders`}
+        description={`${formatNumber(total)} ${total === 1 ? "order" : "orders"}`}
         actions={<SearchBox placeholder="Search orders" />}
       />
+      {/* Amounts, not counts: the tabs already count (see Stats' own guidance). */}
       <Stats
         items={[
-          { label: "Orders", value: formatNumber(counts.all), icon: Package },
-          { label: "Paid", value: formatNumber(counts.paid), tone: "success", icon: CircleDollarSign },
-          { label: "Pending", value: formatNumber(counts.pending), tone: "warning", icon: Clock },
-          { label: "Failed", value: formatNumber(counts.failed), tone: "danger", icon: CircleX },
+          { label: "Paid revenue", value: formatCurrency(sums.paid), tone: "success", icon: CircleDollarSign },
+          {
+            label: "Average order",
+            value: counts.paid ? formatCurrency(Math.round(sums.paid / counts.paid)) : "–",
+            icon: Receipt,
+          },
+          { label: "Awaiting payment", value: formatCurrency(sums.pending), tone: "warning", icon: Clock },
+          { label: "Failed payments", value: formatCurrency(sums.failed), tone: "danger", icon: CircleX },
         ]}
       />
       <FilterTabs
@@ -136,7 +159,8 @@ export function OrdersDemo() {
             <SortTh column="customer" label="Customer" firstOrder="asc" />
             <Th>Status</Th>
             <SortTh column="total" label="Total" alignRight />
-            <SortTh column="createdAt" label="Placed" />
+            {/* Newest first is already the default, so the first click shows oldest first. */}
+            <SortTh column="createdAt" label="Placed" firstOrder="asc" />
           </TableHead>
           <TableBody>
             {rows.map((o) => (
@@ -176,7 +200,7 @@ export function OrdersDemo() {
             key: "paid",
             label: "Mark paid",
             icon: CheckCheck,
-            onClick: () => bulk.run(run, "marked paid"),
+            onClick: () => bulk.run(markPaid, "marked paid"),
           },
           { key: "delete", label: "Delete", icon: Trash2, variant: "danger", onClick: deleteSelected },
         ]}

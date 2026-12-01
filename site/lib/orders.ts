@@ -41,25 +41,37 @@ export const PAGE_SIZE = 8;
 const SORTABLE = ["createdAt", "total", "customer"] as const;
 type SortKey = (typeof SORTABLE)[number];
 
-/** What a server page would do with its searchParams: search, count, filter, sort, page. */
-export function queryOrders(params: Record<string, string | undefined>): {
+/**
+ * What a server page would do with its searchParams: search, count, filter,
+ * sort, page. `orders` is the demo's current rows, which its actions change.
+ */
+export function queryOrders(
+  params: Record<string, string | undefined>,
+  orders: Order[] = ORDERS,
+): {
   rows: Order[];
   total: number;
   page: number;
   totalPages: number;
   counts: Record<"all" | OrderStatus, number>;
+  /** Cents per status, over the same rows as `counts`. */
+  sums: Record<OrderStatus, number>;
 } {
   const { page, q, sortBy, order } = parseListParams(params);
 
   const needle = q?.toLowerCase();
   const found = needle
-    ? ORDERS.filter((o) => [o.customer, o.email, o.id].some((f) => f.toLowerCase().includes(needle)))
-    : ORDERS;
+    ? orders.filter((o) => [o.customer, o.email, o.id].some((f) => f.toLowerCase().includes(needle)))
+    : orders;
 
   // Counted after the search and before the status filter, so each tab says
   // how many rows it would show.
   const counts = { all: found.length, paid: 0, pending: 0, refunded: 0, failed: 0 };
-  for (const o of found) counts[o.status]++;
+  const sums = { paid: 0, pending: 0, refunded: 0, failed: 0 };
+  for (const o of found) {
+    counts[o.status]++;
+    sums[o.status] += o.total;
+  }
 
   const status = params.status;
   const filtered = !status || status === "all" ? found : found.filter((o) => o.status === status);
@@ -81,10 +93,11 @@ export function queryOrders(params: Record<string, string | undefined>): {
     page: current,
     totalPages,
     counts,
+    sums,
   };
 }
 
-/** A pretend server action: succeeds after a beat, except on an order whose payment failed. */
+/** A pretend "mark paid" server action: succeeds after a beat, except on an order whose payment failed. */
 export function fakeAction(order: Order): Promise<{ success: boolean; error?: string }> {
   return new Promise((resolve) =>
     setTimeout(

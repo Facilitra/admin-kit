@@ -45,7 +45,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
                 </p>
                 <p className="mt-3">
                   Select a few rows and mark them paid: failed orders fail, and the toast says how
-                  many went through.
+                  many went through. Changes last until you reload.
                 </p>
               </>
             }

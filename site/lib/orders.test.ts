@@ -48,6 +48,19 @@ describe("queryOrders", () => {
     expect(ids(queryOrders({ sortBy: "nope" }).rows)).toEqual(ids(queryOrders({}).rows));
   });
 
+  it("queries the list it is given, so the demo can change its rows", () => {
+    const three = ORDERS.slice(0, 3);
+    expect(queryOrders({}, three).total).toBe(3);
+    expect(queryOrders({}, three).counts.all).toBe(3);
+  });
+
+  it("sums each status's totals over the searched rows", () => {
+    const paid = ORDERS.filter((o) => o.status === "paid").reduce((sum, o) => sum + o.total, 0);
+    expect(queryOrders({}).sums.paid).toBe(paid);
+    expect(queryOrders({ status: "failed" }).sums.paid).toBe(paid);
+    expect(queryOrders({ q: "zzz" }).sums).toEqual({ paid: 0, pending: 0, refunded: 0, failed: 0 });
+  });
+
   it("counts every status, and all is their sum", () => {
     const { counts } = queryOrders({});
     expect(counts.all).toBe(counts.paid + counts.pending + counts.refunded + counts.failed);

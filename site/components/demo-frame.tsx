@@ -1,7 +1,7 @@
 import { Eyebrow } from "./dots";
 
 const buttonBase =
-  "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ak-accent";
+  "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ak-accent aria-disabled:cursor-not-allowed";
 
 /** The kit's button look (its Button is internal), for the demos' own buttons. */
 export const button = {

@@ -21,7 +21,7 @@ build).
 ## Install
 
 ```json
-"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.3.0"
+"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.3.1"
 ```
 
 ```bash
@@ -341,6 +341,13 @@ dividers are `ak-danger` at 30% and 20%; field borders are darker.
 3. Optional: replace `disabled={pending}` on the app's own action buttons with
    `{...busyProps(pending)}` and add the CSS rule from
    [Busy buttons](#busy-buttons).
+
+## Upgrading from 0.3.0
+
+0.3.1 fixes three things and changes no API. Pin `#v0.3.1`; nothing else to do.
+Filter tabs and search keep the scroll position, the search box follows the URL
+when a link or the Back button changes it, and tables reach their card's edges
+at every width.
 
 ## Releasing
 

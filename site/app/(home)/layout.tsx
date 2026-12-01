@@ -10,9 +10,10 @@ import { PaletteSwitch } from "../../components/palette-switch";
 
 /**
  * The home page, as a layout. The page segment (page.tsx) is only the orders
- * demo, because a search, filter or page change re-renders the page segment
- * and Next scrolls to its top when that top is off-screen. With the hero in
- * the page, every filter click jumped the visitor back up to it.
+ * demo: a page change in its Pagination re-renders the page segment, and Next
+ * scrolls to that segment's top. With the hero in the page, "Next page" would
+ * land on the hero instead of the list. (Filters, search and sort keep their
+ * place: they pass scroll: false.)
  */
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (

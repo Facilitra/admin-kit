@@ -32,11 +32,20 @@ function SearchBoxInner({ placeholder }) {
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const [query, setQuery] = useState(searchParams.get("q") ?? "");
+    const q = searchParams.get("q") ?? "";
+    const [query, setQuery] = useState(q);
+    // Follow the URL when it changes from outside the box (a "clear filters"
+    // link, the Back button), without remounting the input under the keyboard.
+    const [shownQ, setShownQ] = useState(q);
+    if (q !== shownQ) {
+        setShownQ(q);
+        setQuery(q);
+    }
     const [isPending, startTransition] = useTransition();
     return (_jsxs("form", { role: "search", onSubmit: (e) => {
             e.preventDefault();
-            startTransition(() => router.push(listHref(pathname, searchParams, { q: query })));
+            // scroll: false, like SortTh: the results replace the rows under the box.
+            startTransition(() => router.push(listHref(pathname, searchParams, { q: query }), { scroll: false }));
         }, className: "relative w-full max-w-sm", children: [_jsx(Search, { size: 16, "aria-hidden": true, className: cn("absolute left-3 top-1/2 -translate-y-1/2 text-ak-label", isPending && "animate-pulse text-ak-accent-text") }), _jsx("input", { type: "search", value: query, onChange: (e) => setQuery(e.target.value), placeholder: placeholder, "aria-label": placeholder, className: "w-full rounded-lg border border-ak-border-input bg-ak-surface py-2 pl-9 pr-3 text-sm text-ak-heading placeholder:text-ak-label focus:border-ak-accent focus:ring-1 focus:ring-ak-accent focus:outline-none" })] }));
 }
 export function FilterTabs(props) {
@@ -51,7 +60,7 @@ function FilterTabsInner({ label, options, param = "status", defaultValue = "all
             const isActive = value === active;
             return (_jsxs(Link, { href: listHref(pathname, searchParams, {
                     [param]: value === defaultValue ? null : value,
-                }), "aria-current": isActive ? "true" : undefined, className: cn("shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors", focusRing, isActive
+                }), "aria-current": isActive ? "true" : undefined, scroll: false, className: cn("shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors", focusRing, isActive
                     ? "bg-ak-accent-subtle text-ak-accent-text"
                     : "text-ak-label hover:bg-ak-surface-muted hover:text-ak-heading"), children: [option.label, option.count !== undefined && (_jsxs("span", { className: "ml-1 text-xs font-normal tabular-nums", children: ["(", option.count.toLocaleString("en-US"), ")"] }))] }, option.value));
         }) }));

@@ -7,6 +7,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Tags: `vX.Y.Z` are immutable releases. While the major is 0, a minor release may
 change the API or the colour contract, so apps pin an exact tag.
 
+## [0.3.1] - 2026-12-01
+
+Found while building the docs site, where the list sits below other content.
+Nothing is required on upgrade.
+
+### Fixed
+- `FilterTabs` and `SearchBox` keep the scroll position, as `SortTh` already
+  did. Next scrolled to the top of the page on every filter or search when the
+  page's top was off-screen. `Pagination` still scrolls, so a new page starts
+  at its first row.
+- `SearchBox` follows the URL's `q` when it changes from outside the box (a
+  "clear filters" link, the Back button). It read `q` only when it mounted, so
+  it kept showing a search that no longer applied.
+- `Table` drops both of `Card`'s paddings. It overrode only `p-4`, so from `md`
+  up the table sat 20px inside its card instead of reaching the edges.
+
 ## [0.3.0] - 2026-12-01
 
 Both apps fixed the same keyboard problem on their own: a button that is
@@ -110,5 +126,7 @@ First release, lifted from the admin kit inside the Ignitae app.
 - The nav badge fills with `ak-accent` (was brand-600).
 - The internal `Button` has no gradient or brand shadow and a single size.
 
+[0.3.1]: https://github.com/Facilitra/admin-kit/releases/tag/v0.3.1
+[0.3.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.1.0

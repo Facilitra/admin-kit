@@ -19,7 +19,8 @@ export function Table({
   className?: string;
 }) {
   return (
-    <Card className="overflow-hidden p-0">
+    // Both of Card's paddings (`p-4 md:p-5`), so the rows reach its edges.
+    <Card className="overflow-hidden p-0 md:p-0">
       {/* `relative` keeps the absolutely positioned `sr-only` header text inside the scroller. */}
       <div className="relative overflow-x-auto">
         <table className={cn("w-full text-left text-sm", className)}>

@@ -19,4 +19,21 @@ describe("Table", () => {
     expect(scroller.className.split(" ")).toContain("relative");
     expect(scroller.contains(doc.querySelector("th .sr-only"))).toBe(true);
   });
+
+  it("lets the table reach the card's edges at every breakpoint", () => {
+    const html = renderToStaticMarkup(
+      <Table caption="Payments">
+        <TableHead>
+          <Th>Amount</Th>
+        </TableHead>
+      </Table>,
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const card = doc.querySelector("table")!.parentElement!.parentElement!;
+
+    // Card pads `p-4 md:p-5`; overriding only `p-4` left 20px around the table from md up.
+    const classes = card.className.split(" ");
+    expect(classes).toContain("p-0");
+    expect(classes.filter((c) => /^(\w+:)?p-\d/.test(c) && !c.endsWith("p-0"))).toEqual([]);
+  });
 });

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import pkg from "../../package.json";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { paletteVars, palettes } from "../lib/palettes";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" style={paletteVars(palettes.facilitra) as React.CSSProperties}>
       <body>
         <SiteHeader />
         {children}

@@ -9,7 +9,7 @@ import { cn } from "./ui/cn.js";
  */
 /** A card-framed, horizontally scrollable table. `caption` is read by screen readers. */
 export function Table({ caption, children, className, }) {
-    return (_jsx(Card, { className: "overflow-hidden p-0", children: _jsx("div", { className: "relative overflow-x-auto", children: _jsxs("table", { className: cn("w-full text-left text-sm", className), children: [_jsx("caption", { className: "sr-only", children: caption }), children] }) }) }));
+    return (_jsx(Card, { className: "overflow-hidden p-0 md:p-0", children: _jsx("div", { className: "relative overflow-x-auto", children: _jsxs("table", { className: cn("w-full text-left text-sm", className), children: [_jsx("caption", { className: "sr-only", children: caption }), children] }) }) }));
 }
 export function TableHead({ children }) {
     return (_jsx("thead", { children: _jsx("tr", { className: "border-b border-ak-border-hover bg-ak-surface-muted", children: children }) }));

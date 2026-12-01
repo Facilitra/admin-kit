@@ -103,7 +103,15 @@ function SearchBoxInner({ placeholder }: SearchBoxProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const q = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(q);
+  // Follow the URL when it changes from outside the box (a "clear filters"
+  // link, the Back button), without remounting the input under the keyboard.
+  const [shownQ, setShownQ] = useState(q);
+  if (q !== shownQ) {
+    setShownQ(q);
+    setQuery(q);
+  }
   const [isPending, startTransition] = useTransition();
 
   return (
@@ -111,7 +119,10 @@ function SearchBoxInner({ placeholder }: SearchBoxProps) {
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
-        startTransition(() => router.push(listHref(pathname, searchParams, { q: query })));
+        // scroll: false, like SortTh: the results replace the rows under the box.
+        startTransition(() =>
+          router.push(listHref(pathname, searchParams, { q: query }), { scroll: false }),
+        );
       }}
       className="relative w-full max-w-sm"
     >
@@ -189,6 +200,7 @@ function FilterTabsInner({
               [param]: value === defaultValue ? null : value,
             })}
             aria-current={isActive ? "true" : undefined}
+            scroll={false}
             className={cn(
               "shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
               focusRing,

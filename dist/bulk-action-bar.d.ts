@@ -12,7 +12,7 @@ interface BulkActionBarProps {
     itemName: string;
     itemNamePlural?: string;
     actions: BulkAction[];
-    /** A bulk run is in flight: every action is disabled. */
+    /** A bulk run is in flight: every action is unavailable but stays focusable. */
     pending?: boolean;
     onClear: () => void;
 }

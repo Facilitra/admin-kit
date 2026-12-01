@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { busyProps } from "./busy.js";
 import { BottomStackItem } from "./ui/bottom-stack.js";
 import { cn } from "./ui/cn.js";
 
@@ -19,7 +20,7 @@ interface BulkActionBarProps {
   itemName: string;
   itemNamePlural?: string;
   actions: BulkAction[];
-  /** A bulk run is in flight: every action is disabled. */
+  /** A bulk run is in flight: every action is unavailable but stays focusable. */
   pending?: boolean;
   onClear: () => void;
 }
@@ -67,9 +68,9 @@ export function BulkActionBar({
                 key={action.key}
                 type="button"
                 onClick={action.onClick}
-                disabled={pending}
+                {...busyProps(pending ?? false)}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ak-accent disabled:cursor-not-allowed disabled:opacity-50",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ak-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
                   variantStyles[action.variant ?? "default"],
                 )}
               >

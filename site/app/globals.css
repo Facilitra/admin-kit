@@ -56,31 +56,35 @@
   --line-strong: #cfc9bf;
 }
 
-html {
-  background: var(--surface);
-  color: var(--ink);
-  scroll-behavior: smooth;
-}
+/* In the base layer, so the kit's own focus-visible:outline-ak-accent and
+   aria-disabled:opacity-50 utilities win over these defaults. */
+@layer base {
+  html {
+    background: var(--surface);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
 
-/* --accent-dark, not --accent: #ff6542 is 2.66:1 on the page, under 3:1. */
-:focus-visible {
-  outline: 2px solid var(--accent-dark);
-  outline-offset: 3px;
-}
+  /* --accent-dark, not --accent: #ff6542 is 2.66:1 on the page, under 3:1. */
+  :focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 3px;
+  }
 
-/* The README's busy-button look, for the app's own buttons. */
-button[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
+  /* The README's busy-button look, for the app's own buttons. */
+  button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

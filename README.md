@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
+Docs and live examples: https://facilitra.github.io/admin-kit/
+
 The admin UI shared by Facilitra's Next.js apps: page header, tables, list
 controls that keep their state in the URL, confirm dialogs, bulk actions, status
 pills, stat tiles, a sidebar. One set of components, so an admin page looks and
@@ -19,7 +21,7 @@ build).
 ## Install
 
 ```json
-"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.2.0"
+"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.3.0"
 ```
 
 ```bash

@@ -6,3 +6,9 @@ node_modules
 # `packages:` field, which breaks `pnpm store path` in CI. We don't need a
 # workspace, so keep it out of the repo.
 pnpm-workspace.yaml
+
+# Docs site build output
+site/.next
+site/out
+site/next-env.d.ts
+.preview

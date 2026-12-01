@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss";
+
+/* The kit's compiled classes, exactly as the README tells an app to add them. */
+@source "../../dist";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* The kit's colour contract. The values are CSS variables set on <html> from
+   site/lib/palettes.ts, so the palette switch re-skins every demo, including
+   the dialog, bulk bar and toasts that render outside the page content. */
+@theme inline {
+  --color-ak-page: var(--ak-page);
+  --color-ak-surface: var(--ak-surface);
+  --color-ak-surface-muted: var(--ak-surface-muted);
+  --color-ak-surface-hover: var(--ak-surface-hover);
+  --color-ak-heading: var(--ak-heading);
+  --color-ak-body: var(--ak-body);
+  --color-ak-label: var(--ak-label);
+  --color-ak-muted: var(--ak-muted);
+  --color-ak-faint: var(--ak-faint);
+  --color-ak-border: var(--ak-border);
+  --color-ak-border-hover: var(--ak-border-hover);
+  --color-ak-border-input: var(--ak-border-input);
+  --color-ak-accent: var(--ak-accent);
+  --color-ak-accent-hover: var(--ak-accent-hover);
+  --color-ak-accent-subtle: var(--ak-accent-subtle);
+  --color-ak-accent-text: var(--ak-accent-text);
+  --color-ak-on-accent: var(--ak-on-accent);
+  --color-ak-danger: var(--ak-danger);
+  --color-ak-danger-text: var(--ak-danger-text);
+  --font-weight-ak-title: var(--ak-title-weight);
+  --tracking-ak-title: var(--ak-title-tracking);
+}
+
+/* facilitra-landing's brand tokens, for the site's own chrome. */
+:root {
+  --accent: #ff6542;
+  --accent-dark: #e54d2a;
+
+  --surface: #fbfaf7;
+  --surface-2: #f3f1ec;
+
+  --ink: #1a1614;
+  --ink-2: #4a453f;
+  /* Darker than the landing's #7a7368, which is 4.3:1 behind 11px eyebrows. */
+  --ink-3: #6b655c;
+  --ink-4: #b6afa3;
+
+  --line: #e7e3dc;
+  --line-strong: #cfc9bf;
+}
+
+html {
+  background: var(--surface);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* --accent-dark, not --accent: #ff6542 is 2.66:1 on the page, under 3:1. */
+:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+/* The README's busy-button look, for the app's own buttons. */
+button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

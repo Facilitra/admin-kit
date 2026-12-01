@@ -3,19 +3,24 @@
 import { useState } from "react";
 import { paletteVars, palettes, type PaletteId } from "../lib/palettes";
 
+// Outlives the component: the variables stay on <html> when the visitor goes
+// to Docs and back, so the remounted switch must still show that choice.
+let chosen: PaletteId = "facilitra";
+
 /**
  * Swaps the `--ak-*` variables on <html>, so every demo (and the dialog, bulk
  * bar and toasts portaled outside them) re-skins at once. Not stored: a reload
  * starts on Facilitra again.
  */
 export function PaletteSwitch() {
-  const [current, setCurrent] = useState<PaletteId>("facilitra");
+  const [current, setCurrent] = useState<PaletteId>(() => chosen);
 
   function choose(id: PaletteId) {
     const root = document.documentElement;
     for (const [name, value] of Object.entries(paletteVars(palettes[id]))) {
       root.style.setProperty(name, value);
     }
+    chosen = id;
     setCurrent(id);
   }
 

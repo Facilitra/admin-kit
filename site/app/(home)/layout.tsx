@@ -1,16 +1,20 @@
-import { Suspense } from "react";
-import { BadgesDemo } from "../components/demos/badges-demo";
-import { BusyFocusDemo } from "../components/demos/busy-focus-demo";
-import { ConfirmDemo } from "../components/demos/confirm-demo";
-import { ErrorDemo } from "../components/demos/error-demo";
-import { OrdersDemo } from "../components/demos/orders-demo";
-import { SettingsDemo } from "../components/demos/settings-demo";
-import { SidebarDemo } from "../components/demos/sidebar-demo";
-import { DemoFrame } from "../components/demo-frame";
-import { Hero } from "../components/hero";
-import { PaletteSwitch } from "../components/palette-switch";
+import { BadgesDemo } from "../../components/demos/badges-demo";
+import { BusyFocusDemo } from "../../components/demos/busy-focus-demo";
+import { ConfirmDemo } from "../../components/demos/confirm-demo";
+import { ErrorDemo } from "../../components/demos/error-demo";
+import { SettingsDemo } from "../../components/demos/settings-demo";
+import { SidebarDemo } from "../../components/demos/sidebar-demo";
+import { DemoFrame } from "../../components/demo-frame";
+import { Hero } from "../../components/hero";
+import { PaletteSwitch } from "../../components/palette-switch";
 
-export default function Home() {
+/**
+ * The home page, as a layout. The page segment (page.tsx) is only the orders
+ * demo, because a search, filter or page change re-renders the page segment
+ * and Next scrolls to its top when that top is off-screen. With the hero in
+ * the page, every filter click jumped the visitor back up to it.
+ */
+export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
     <main>
       <Hero />
@@ -46,9 +50,7 @@ export default function Home() {
               </>
             }
           >
-            <Suspense fallback={<div className="h-[640px]" />}>
-              <OrdersDemo />
-            </Suspense>
+            {children}
           </DemoFrame>
 
           <DemoFrame

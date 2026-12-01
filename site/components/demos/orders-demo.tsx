@@ -31,17 +31,24 @@ const TONES: Record<OrderStatus, Tone> = {
   failed: "danger",
 };
 
+// The empty selection. Never mutated: every update builds a new Set.
+const NONE = new Set<string>();
 const byId = new Map(ORDERS.map((o) => [o.id, o]));
 const run = (id: string) => fakeAction(byId.get(id)!);
 
 /** A whole admin list page. Its state is the URL, the way a server page would read searchParams. */
 export function OrdersDemo() {
-  const { rows, total, page, totalPages, counts } = queryOrders(
-    Object.fromEntries(useSearchParams()),
-  );
+  const searchParams = useSearchParams();
+  const { rows, total, page, totalPages, counts } = queryOrders(Object.fromEntries(searchParams));
 
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const clearSelection = () => setSelectedIds(new Set());
+  // A selection belongs to the list it was made in: a new search, filter, sort
+  // or page starts empty, so a bulk action never reaches rows nobody can see.
+  const query = searchParams.toString();
+  const [selection, setSelection] = useState(() => ({ query, ids: new Set<string>() }));
+  const selectedIds = selection.query === query ? selection.ids : NONE;
+  const setSelectedIds = (update: (current: Set<string>) => Set<string>) =>
+    setSelection((s) => ({ query, ids: update(s.query === query ? s.ids : NONE) }));
+  const clearSelection = () => setSelection({ query, ids: new Set() });
   const bulk = useBulkAction({ selectedIds, clearSelection }, "order");
   const confirm = useConfirm();
 

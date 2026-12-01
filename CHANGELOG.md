@@ -7,6 +7,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Tags: `vX.Y.Z` are immutable releases. While the major is 0, a minor release may
 change the API or the colour contract, so apps pin an exact tag.
 
+## [0.3.0] - 2026-12-01
+
+Both apps fixed the same keyboard problem on their own: a button that is
+disabled while its action runs drops focus to `<body>`, and so does a row that
+leaves the list. The fix now lives here.
+
+No token is added and nothing is required on upgrade.
+
+### Added
+- `@facilitra/admin-kit/busy`: `busyProps(pending)`. Spread it on a button
+  instead of `disabled={pending}`: the button stays focusable, is announced as
+  unavailable (`aria-disabled`) and swallows the click.
+- `@facilitra/admin-kit/focus`: `nextFocusTarget(from, itemSelector, fallback)`.
+  The next list item, else the previous one, else the fallback, to focus after
+  the item holding `from` is removed.
+
+### Changed
+- `BulkActionBar` actions use `busyProps` while `pending`. They were `disabled`,
+  which dropped focus out of the bar in the middle of a bulk run.
+
 ## [0.2.0] - 2026-11-28
 
 Adopting 0.1.0 in a second app showed three places where the kit still imposed

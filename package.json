@@ -1,6 +1,6 @@
 {
   "name": "@facilitra/admin-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared admin UI kit for Facilitra's Next.js apps: page header, tables, list controls, confirm dialogs, bulk actions, sidebar. Each app keeps its own colours through ak-* tokens.",
   "type": "module",
   "license": "MIT",
@@ -11,12 +11,14 @@
   "exports": {
     "./actions": { "types": "./dist/actions.d.ts", "import": "./dist/actions.js" },
     "./back-link": { "types": "./dist/back-link.d.ts", "import": "./dist/back-link.js" },
+    "./busy": { "types": "./dist/busy.d.ts", "import": "./dist/busy.js" },
     "./bulk-action-bar": {
       "types": "./dist/bulk-action-bar.d.ts",
       "import": "./dist/bulk-action-bar.js"
     },
     "./confirm": { "types": "./dist/confirm.d.ts", "import": "./dist/confirm.js" },
     "./error-state": { "types": "./dist/error-state.d.ts", "import": "./dist/error-state.js" },
+    "./focus": { "types": "./dist/focus.d.ts", "import": "./dist/focus.js" },
     "./format": { "types": "./dist/format.d.ts", "import": "./dist/format.js" },
     "./list-controls": {
       "types": "./dist/list-controls.d.ts",

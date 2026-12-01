@@ -173,6 +173,8 @@ modules with the client ones and pull client code into Server Components.
 | `@facilitra/admin-kit/tone` | `Tone`, `toneFill`, `toneText` | server or client |
 | `@facilitra/admin-kit/format` | `formatDate`, `formatDateTime`, `formatNumber`, `formatCurrency` | server or client |
 | `@facilitra/admin-kit/list-url` | `listHref`, `nextSort`, `parseListParams`, `type SortOrder` | server or client |
+| `@facilitra/admin-kit/busy` | `busyProps` | server or client |
+| `@facilitra/admin-kit/focus` | `nextFocusTarget` | browser only |
 | `@facilitra/admin-kit/theme.css` | the colour contract, as a template | CSS |
 
 "Client" modules start with `"use client"`: import them from Server Components
@@ -190,6 +192,49 @@ element with id `bottom-stack` (a flex column that orders its children with CSS
 `order`, like Ignitae's), the bar portals into it with `order: 5`, so it stacks
 with the cookie banner and the install prompt. Without one, it floats in a fixed
 container of its own.
+
+### Busy buttons
+
+A `disabled` button leaves the tab order, so a keyboard user who just pressed it
+lands on `<body>`. Spread `busyProps(pending)` instead: the button stays
+focusable, is announced as unavailable and ignores the click.
+
+```tsx
+import { busyProps } from "@facilitra/admin-kit/busy";
+
+<button onClick={handleDelete} {...busyProps(isPending)}>Delete</button>
+```
+
+`BulkActionBar` does this itself. For the app's own buttons, add the look once
+to globals.css (the kit ships no global CSS):
+
+```css
+button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+Keep `disabled` on submit buttons (Enter in a field submits a form unless its
+submit button is really disabled) and on selects (`aria-disabled` does not stop
+a change: ignore the change in the handler while busy).
+
+### Focus after a row leaves
+
+When an action removes the row that held the focused button, focus falls to
+`<body>` too. `nextFocusTarget` finds where it should go instead: the next item,
+else the previous one, else a fallback such as the list itself.
+
+```tsx
+import { nextFocusTarget } from "@facilitra/admin-kit/focus";
+
+const next = nextFocusTarget(buttonRef.current, "[data-row]", listRef.current);
+const result = await deleteRow(id);
+if (result.success) next?.focus();
+```
+
+Give the items and the fallback `tabIndex={-1}` and an `aria-label`, so a screen
+reader says where focus landed.
 
 ## Colour contract
 
@@ -282,6 +327,18 @@ Nothing else changes: no export, prop or class name is added or removed. What do
 change on screen: the danger button's hover is 90% of its fill (it was the next
 darker red), and it has no separate pressed shade; the danger section's border and
 dividers are `ak-danger` at 30% and 20%; field borders are darker.
+
+## Upgrading from 0.2
+
+0.3.0 adds two modules and changes one behaviour. No token is added.
+
+1. Pin `#v0.3.0`.
+2. `BulkActionBar` actions are `aria-disabled` while `pending`, not `disabled`.
+   Nothing to change, unless a test or a style of yours looks for `disabled` on
+   them.
+3. Optional: replace `disabled={pending}` on the app's own action buttons with
+   `{...busyProps(pending)}` and add the CSS rule from
+   [Busy buttons](#busy-buttons).
 
 ## Releasing
 

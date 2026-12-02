@@ -6,7 +6,8 @@ Docs and live examples: https://facilitra.github.io/admin-kit/
 
 The admin UI shared by Facilitra's Next.js apps: page header, tables, list
 controls that keep their state in the URL, confirm dialogs, bulk actions, status
-pills, stat tiles, a sidebar. One set of components, so an admin page looks and
+pills, stat tiles, a sidebar, and the panels of a System page: health check, cache
+health, cache purge and pod logs. One set of components, so an admin page looks and
 behaves the same in every app.
 
 Each app keeps its **own colours**. The kit never names a palette: it styles
@@ -167,6 +168,8 @@ modules with the client ones and pull client code into Server Components.
 | `@facilitra/admin-kit/sidebar` | `Sidebar`, `type NavItem`, `type NavGroup` | client |
 | `@facilitra/admin-kit/back-link` | `BackLink`, `ListUrlMemory` | client |
 | `@facilitra/admin-kit/error-state` | `ErrorState` | client |
+| `@facilitra/admin-kit/system` | `SystemHealthPanel`, `CacheHealthPanel`, `PurgeCacheButton`, `type HealthReport`, `type HealthCheck`, `type CacheHealth` | client |
+| `@facilitra/admin-kit/log-viewer` | `LogViewer`, `logLevelFilter`, `logRangeFilter`, `type LogFilter`, `type LogEntry`, `type LogResponse` | client |
 | `@facilitra/admin-kit/page-header` | `PageHeader` | server or client |
 | `@facilitra/admin-kit/section` | `Section`, `SettingsList`, `Setting` | server or client |
 | `@facilitra/admin-kit/table` | `Table`, `TableHead`, `TableBody`, `Th`, `EmptyState` | server or client |
@@ -238,6 +241,82 @@ if (result.success) next?.focus();
 Give the items and the fallback `tabIndex={-1}` and an `aria-label`, so a screen
 reader says where focus landed.
 
+### System page
+
+`/system` holds the three panels of an admin's System page and `/log-viewer` the
+pod log viewer. Each draws its result and owns its button. The app keeps the
+endpoint or the server action behind it, and the `Section` and card around it.
+
+```tsx
+// app/(admin)/admin/system/page.tsx, a Server Component
+import { ErrorState } from "@facilitra/admin-kit/error-state";
+import { LogViewer } from "@facilitra/admin-kit/log-viewer";
+import { Section } from "@facilitra/admin-kit/section";
+import { CacheHealthPanel, PurgeCacheButton, SystemHealthPanel } from "@facilitra/admin-kit/system";
+import { getCacheHealth, purgeCache } from "@/actions/admin";
+
+const cacheHealth = await getCacheHealth();
+
+<Section title="Health status">
+  <Card><SystemHealthPanel /></Card>
+</Section>
+<Section title="Cache health">
+  {cacheHealth.success ? (
+    <Card><CacheHealthPanel initial={cacheHealth.data} refresh={getCacheHealth} /></Card>
+  ) : (
+    <ErrorState />
+  )}
+</Section>
+<Section title="Cache management">
+  <Card><PurgeCacheButton purge={purgeCache} /></Card>
+</Section>
+<Section title="Pod logs">
+  <Card><LogViewer /></Card>
+</Section>
+```
+
+A Server Component can pass a server action to a Client Component, so the page
+needs no client wrapper (unlike the icon props above).
+
+| Component | Props | What the app provides |
+|---|---|---|
+| `SystemHealthPanel` | `endpoint`, default `/api/health` | `GET` answers a `HealthReport`: `status` (`ok` or `degraded`), `checks` (one `{ status, latencyMs?, error? }` per dependency) and `timestamp`. A degraded app may answer 503 with the same body: the panel still shows which check failed. |
+| `CacheHealthPanel` | `initial`, `refresh` | A server action returning `{ success, data?: CacheHealth, error? }`. `CacheHealth` is the `use cache` store's health read: `connected`, `version`, `prefix`, `keyCount`, `latencyMs`, `error?`. |
+| `PurgeCacheButton` | `purge` | A server action returning `{ success, data?: { purged: string[] }, error? }`. The button asks with `useConfirm` first, then shows what was purged. |
+| `LogViewer` | `endpoint`, default `/api/admin/logs`; `filters` | `GET ?level=…&since=…&search=…&limit=200` answers a `LogResponse`: `{ success, data: { entries: [{ timestamp, pod, line }], query, total } }`. |
+
+The log viewer fetches when it mounts and whenever a filter or the search
+changes, then every 30 seconds while the tab is visible. An answer to a query
+that is no longer on screen is dropped. When the endpoint fails, it shows one
+plain sentence instead of the raw error.
+
+`filters` defaults to `[logLevelFilter, logRangeFilter]`. Each filter is a row of
+toggle buttons whose value goes to the endpoint as its `param`, so an endpoint
+that takes more params gets more filters:
+
+```tsx
+import { LogViewer, logLevelFilter, logRangeFilter } from "@facilitra/admin-kit/log-viewer";
+
+<LogViewer
+  filters={[
+    logLevelFilter,
+    {
+      param: "component",
+      label: "Component",
+      options: [
+        { value: "app", label: "App" },
+        { value: "worker", label: "Worker" },
+        { value: "all", label: "All" },
+      ],
+    },
+    { ...logRangeFilter, options: [...logRangeFilter.options, { value: "3d", label: "3d" }] },
+  ]}
+/>
+```
+
+A filter starts on its first option unless it sets `defaultValue`. Lines that
+mention an error or a warning take the `danger` and `warning` status colours.
+
 ## Colour contract
 
 Every token is a Tailwind 4 theme variable (`--color-ak-<name>`) and so a
@@ -247,7 +326,7 @@ utility family (`bg-ak-<name>`, `text-ak-<name>`, `border-ak-<name>`, ...).
 |---|---|
 | `ak-page` | Page background behind everything. The reference backdrop for the contrast rules. |
 | `ak-surface` | Cards, tables, dialogs, the sidebar, inputs, bulk bar, stat tiles. |
-| `ak-surface-muted` | Table header row, secondary button, hover on nav items and filter tabs. |
+| `ak-surface-muted` | Table header row, secondary button, hover on nav items and filter tabs, the log list. |
 | `ak-surface-hover` | Secondary button on hover. |
 | `ak-heading` | Titles, names, numbers, emphasis. |
 | `ak-body` | Paragraphs, inactive nav links, dialog text. |
@@ -256,10 +335,10 @@ utility family (`bg-ak-<name>`, `text-ak-<name>`, `border-ak-<name>`, ...).
 | `ak-faint` | The quietest text. No component uses it: map it so pages can, and so adding one later needs no app change. |
 | `ak-border` | Hairlines: table row dividers, dialog border, secondary button border. |
 | `ak-border-hover` | The visible border: cards, stat tiles, the sidebar edge, settings lists. |
-| `ak-border-input` | The edge of a form field: the confirm dialog's inputs, the search box. Darker than `ak-border-hover`: a field boundary needs 3:1. |
+| `ak-border-input` | The edge of a form field: the confirm dialog's inputs, the search box, the log search. Darker than `ak-border-hover`: a field boundary needs 3:1. |
 | `ak-accent` | Fills and rings: primary button, focus outline and focus ring, checkboxes, the nav badge. |
 | `ak-accent-hover` | Primary button on hover. |
-| `ak-accent-subtle` | Tinted background: active nav item, active filter tab, the `brand` status pill. |
+| `ak-accent-subtle` | Tinted background: active nav item, active filter tab, selected log filter, the `brand` status pill. |
 | `ak-accent-text` | Accent-coloured text and icons: active nav item, active sort arrow, search spinner, the `brand` tone. |
 | `ak-on-accent` | Text on an accent fill: primary button label, nav badge count. |
 | `ak-danger` | Destructive fill: the danger button (confirm dialog, bulk bar), always with white text. Borders and tints are this colour with opacity (`border-ak-danger/30`), and the hover is `bg-ak-danger/90`: there is no token for them. |
@@ -348,6 +427,16 @@ dividers are `ak-danger` at 30% and 20%; field borders are darker.
 Filter tabs and search keep the scroll position, the search box follows the URL
 when a link or the Back button changes it, and tables reach their card's edges
 at every width.
+
+## Upgrading from 0.3.1
+
+0.4.0 adds two modules, `/system` and `/log-viewer`, and changes nothing that
+exists. No token is added. Pin `#v0.4.0`; nothing else to do.
+
+To adopt them, replace the app's own System page panels as in
+[System page](#system-page). Two behaviours may differ from the app's copy: the
+purge button always asks first, and its message lists only what the action
+returns in `purged`.
 
 ## Releasing
 

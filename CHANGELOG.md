@@ -7,6 +7,25 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Tags: `vX.Y.Z` are immutable releases. While the major is 0, a minor release may
 change the API or the colour contract, so apps pin an exact tag.
 
+## [0.4.0] - 2026-12-02
+
+Both apps had the same System page panels, copied from one to the other. Only
+their colour classes differed, and the kit's tokens already cover that, so the
+panels now live here.
+
+No token is added and nothing is required on upgrade.
+
+### Added
+- `@facilitra/admin-kit/system`: `SystemHealthPanel` runs the app's health
+  check on demand. A degraded app's 503 still shows which dependency failed.
+  `CacheHealthPanel` shows whether the pods share the Redis cache and how much
+  is in it for this release; a failed refresh keeps the last reading and says
+  so. `PurgeCacheButton` asks first, then purges and lists what went.
+- `@facilitra/admin-kit/log-viewer`: `LogViewer`, pod logs from the app's Loki
+  endpoint, newest first, with level and time range filters that an app can
+  extend with its endpoint's own params. It refreshes every 30 seconds while
+  the tab is visible and drops answers to a query that is no longer on screen.
+
 ## [0.3.1] - 2026-12-01
 
 Found while building the docs site, where the list sits below other content.

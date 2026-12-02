@@ -4,7 +4,12 @@ import { DotRow, DotSquare } from "./dots";
 
 const FACTS = [
   { n: "19", label: "colour tokens", detail: "Each app maps them onto its own palette, once." },
-  { n: "18", label: "modules", detail: "One subpath each, so server pages never pull client code." },
+  {
+    // Every subpath export except the theme template and package.json.
+    n: String(Object.keys(pkg.exports).filter((k) => !/\.(css|json)$/.test(k)).length),
+    label: "modules",
+    detail: "One subpath each, so server pages never pull client code.",
+  },
   { n: "0", label: "global CSS", detail: "Tailwind utilities only: nothing global to fight or override." },
 ];
 
@@ -52,8 +57,9 @@ export function Hero() {
           <div className="flex flex-col gap-6 md:col-span-5">
             <p className="text-[16px] leading-[1.6] text-(--ink-2)" style={{ textWrap: "pretty" }}>
               Page header, tables, list controls that keep their state in the URL, confirm dialogs,
-              bulk actions, status pills, stat tiles and a sidebar, for Next.js 16, React 19 and
-              Tailwind 4. Every example below is the real component, running.
+              bulk actions, status pills, stat tiles, a sidebar and the System page&apos;s health,
+              cache and log panels, for Next.js 16, React 19 and Tailwind 4. Every example below is
+              the real component, running.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link

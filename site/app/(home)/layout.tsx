@@ -4,6 +4,7 @@ import { ConfirmDemo } from "../../components/demos/confirm-demo";
 import { ErrorDemo } from "../../components/demos/error-demo";
 import { SettingsDemo } from "../../components/demos/settings-demo";
 import { SidebarDemo } from "../../components/demos/sidebar-demo";
+import { LogsDemo, SystemDemo } from "../../components/demos/system-demo";
 import { DemoFrame } from "../../components/demo-frame";
 import { Hero } from "../../components/hero";
 import { PaletteSwitch } from "../../components/palette-switch";
@@ -112,6 +113,37 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
             description="A disabled button drops focus to the top of the page. busyProps keeps it focusable and announced as unavailable, and nextFocusTarget picks where focus goes when its row leaves."
           >
             <BusyFocusDemo />
+          </DemoFrame>
+
+          <DemoFrame
+            id="system"
+            eyebrow="08 · System"
+            title="The System page, without copying it"
+            importLine={`import { SystemHealthPanel, CacheHealthPanel, PurgeCacheButton } from "@facilitra/admin-kit/system"`}
+            description={
+              <>
+                <p>
+                  The health check reads the app&apos;s <code>/api/health</code>, and a degraded
+                  app&apos;s 503 still shows which dependency failed. The cache panel and the purge
+                  button take the app&apos;s server actions as props.
+                </p>
+                <p className="mt-3">
+                  Purging asks first: the site is slower until its caches fill again.
+                </p>
+              </>
+            }
+          >
+            <SystemDemo />
+          </DemoFrame>
+
+          <DemoFrame
+            id="logs"
+            eyebrow="09 · Logs"
+            title="Pod logs from Loki, newest first"
+            importLine={`import { LogViewer } from "@facilitra/admin-kit/log-viewer"`}
+            description="Level and time range by default; an app adds its own filters, each sent to its endpoint as a query param. It refreshes every 30 seconds while the tab is visible, and errors and warnings take the status colours."
+          >
+            <LogsDemo />
           </DemoFrame>
         </div>
       </section>

@@ -31,6 +31,8 @@ export function Button({
         "inline-flex h-8 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold transition-all duration-200",
         "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ak-surface focus-visible:outline-none",
         "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        // busyProps: still focusable, so no pointer-events-none.
+        "aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
         variants[variant],
         loading && "cursor-wait opacity-80",
         className,

@@ -1,7 +1,7 @@
 {
   "name": "@facilitra/admin-kit",
-  "version": "0.3.1",
-  "description": "Shared admin UI kit for Facilitra's Next.js apps: page header, tables, list controls, confirm dialogs, bulk actions, sidebar. Each app keeps its own colours through ak-* tokens.",
+  "version": "0.4.0",
+  "description": "Shared admin UI kit for Facilitra's Next.js apps: page header, tables, list controls, confirm dialogs, bulk actions, sidebar, System page panels. Each app keeps its own colours through ak-* tokens.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -25,12 +25,14 @@
       "import": "./dist/list-controls.js"
     },
     "./list-url": { "types": "./dist/list-url.d.ts", "import": "./dist/list-url.js" },
+    "./log-viewer": { "types": "./dist/log-viewer.d.ts", "import": "./dist/log-viewer.js" },
     "./page-header": { "types": "./dist/page-header.d.ts", "import": "./dist/page-header.js" },
     "./provider": { "types": "./dist/provider.d.ts", "import": "./dist/provider.js" },
     "./section": { "types": "./dist/section.d.ts", "import": "./dist/section.js" },
     "./sidebar": { "types": "./dist/sidebar.d.ts", "import": "./dist/sidebar.js" },
     "./stats": { "types": "./dist/stats.d.ts", "import": "./dist/stats.js" },
     "./status-badge": { "types": "./dist/status-badge.d.ts", "import": "./dist/status-badge.js" },
+    "./system": { "types": "./dist/system.d.ts", "import": "./dist/system.js" },
     "./table": { "types": "./dist/table.d.ts", "import": "./dist/table.js" },
     "./tone": { "types": "./dist/tone.d.ts", "import": "./dist/tone.js" },
     "./theme.css": "./theme.css",

@@ -22,7 +22,7 @@ build).
 ## Install
 
 ```json
-"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.3.1"
+"@facilitra/admin-kit": "github:Facilitra/admin-kit#v0.4.0"
 ```
 
 ```bash

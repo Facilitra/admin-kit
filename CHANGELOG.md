@@ -145,6 +145,7 @@ First release, lifted from the admin kit inside the Ignitae app.
 - The nav badge fills with `ak-accent` (was brand-600).
 - The internal `Button` has no gradient or brand shadow and a single size.
 
+[0.4.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.4.0
 [0.3.1]: https://github.com/Facilitra/admin-kit/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Facilitra/admin-kit/releases/tag/v0.2.0
